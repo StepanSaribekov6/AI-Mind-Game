@@ -1,0 +1,189 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b1020">
+    <title>AI Quiz</title>
+</head>
+
+<body>
+    <main id="app">
+
+        <header class="game-header">
+            <h1 class="logo">AI QUIZ</h1>
+
+            <div class="header-buttons">
+                <button id="admin-btn" class="secondary-btn">
+                    👑 Админ
+                </button>
+
+                <button id="sound-btn" class="sound-btn"
+                        aria-label="Выключить звук">
+                    🔊
+                </button>
+            </div>
+        </header>
+
+        <!-- РЕГИСТРАЦИЯ -->
+        <section id="menu-screen" class="screen">
+            <div class="screen-icon">🧠</div>
+
+            <h2>Добро пожаловать в AI Quiz!</h2>
+
+            <p class="description">
+                10 заданий. 5 минут на каждое.
+            </p>
+
+            <label for="username">Имя игрока</label>
+
+            <input
+                type="text"
+                id="username"
+                placeholder="Введите username"
+                maxlength="30"
+                autocomplete="off"
+            >
+
+            <button id="start-btn" class="primary-btn">
+                Зарегистрироваться
+            </button>
+        </section>
+
+        <!-- ОЖИДАНИЕ ВЕДУЩЕГО -->
+        <section id="waiting-screen" class="screen" hidden>
+
+            <div class="screen-icon waiting-icon">⏳</div>
+
+            <h2 id="waiting-message"></h2>
+
+            <p class="description">
+                Ожидайте запуска игры ведущим.
+            </p>
+
+            <div class="waiting-indicator">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </section>
+
+        <!-- ИГРОВОЙ ЭКРАН -->
+        <section id="quiz-screen" class="screen" hidden>
+
+            <div class="game-stats">
+                <span id="question-counter">Вопрос 1 из 10</span>
+                <span id="score">Баллы: 0</span>
+                <span id="mistakes">Ошибки: 0</span>
+            </div>
+
+            <div class="timer-container">
+                <span class="timer-label">ОСТАЛОСЬ ВРЕМЕНИ</span>
+                <div id="timer" class="timer">05:00</div>
+
+                <div class="timer-track">
+                    <div id="timer-fill"></div>
+                </div>
+            </div>
+
+            <div class="progress-bar"
+                 role="progressbar"
+                 aria-label="Прогресс игры"
+                 aria-valuemin="0"
+                 aria-valuemax="10"
+                 aria-valuenow="0">
+                <div id="progress-fill"></div>
+            </div>
+
+            <p id="question-category" class="category"></p>
+
+            <h2 id="question-text"></h2>
+
+            <div id="answers" class="answers"></div>
+
+            <p id="feedback" aria-live="polite"></p>
+
+            <div class="controls">
+                <button id="reset-btn" class="secondary-btn">
+                    ↻ Сбросить задание
+                </button>
+            </div>
+
+        </section>
+
+        <!-- ПОБЕДА -->
+        <section id="victory-screen" class="screen" hidden>
+
+            <div class="screen-icon trophy">🏆</div>
+
+            <h2 class="victory-title">ПОБЕДА!</h2>
+
+            <h3 id="victory-message"></h3>
+
+            <p class="description">
+                Все задания успешно выполнены!
+            </p>
+
+            <p id="final-score" class="final-score"></p>
+
+            <button id="restart-btn" class="primary-btn">
+                Играть заново
+            </button>
+
+        </section>
+
+        <!-- ПОРАЖЕНИЕ -->
+        <section id="defeat-screen" class="screen" hidden>
+
+            <div class="screen-icon">⏰</div>
+
+            <h2 class="defeat-title">GAME OVER</h2>
+
+            <p id="defeat-message" class="description">
+                Время вышло!
+            </p>
+
+            <button id="retry-btn" class="primary-btn">
+                Повторить задание
+            </button>
+
+        </section>
+
+        <!-- ПАНЕЛЬ ВЕДУЩЕГО -->
+        <section id="admin-panel" class="admin-panel" hidden>
+
+            <h2>👑 Панель администратора</h2>
+
+            <p id="admin-status" aria-live="polite">
+                Ожидание регистрации
+            </p>
+
+            <div class="admin-controls">
+
+                <button id="admin-start-btn" class="primary-btn">
+                    ▶ Запустить задание
+                </button>
+
+                <button id="next-btn" class="primary-btn">
+                    Следующий вопрос →
+                </button>
+
+                <button id="admin-stop-btn" class="secondary-btn">
+                    ■ Остановить игру
+                </button>
+
+            </div>
+
+        </section>
+
+        <footer>
+            AI Quiz • МГОК Game Jam 2026
+        </footer>
+
+    </main>
+
+    <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

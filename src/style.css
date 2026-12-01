@@ -1,0 +1,1112 @@
+
+/* ========================================
+   AI QUIZ — STYLE.CSS
+   МГОК GAME JAM 2026
+   ======================================== */
+
+/* ОСНОВНЫЕ НАСТРОЙКИ */
+
+:root {
+    font-family: "Segoe UI", Arial, sans-serif;
+    color: #ffffff;
+    color-scheme: dark;
+
+    --background: #0b1020;
+    --panel: #151d32;
+    --accent: #8b5cf6;
+    --accent-hover: #a78bfa;
+    --success: #22c55e;
+    --error: #ef4444;
+    --gold: #fbbf24;
+    --muted: #94a3b8;
+    --border: #334155;
+    --cyan: #22d3ee;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: radial-gradient(
+        ellipse at top,
+        #31245c,
+        #10182e 50%,
+        #080b15 100%
+    );
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    transition:
+        background 0.2s,
+        transform 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--accent-hover);
+    outline-offset: 4px;
+}
+
+button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   КОНТЕЙНЕР ПРИЛОЖЕНИЯ
+   ======================================== */
+
+#app {
+    width: 100%;
+    max-width: 820px;
+
+    background: rgba(15, 23, 42, 0.97);
+
+    border: 1px solid var(--border);
+    border-radius: 24px;
+
+    box-shadow:
+        0 20px 80px rgba(0, 0, 0, 0.45);
+
+    overflow: hidden;
+}
+
+/* ========================================
+   ШАПКА ИГРЫ
+   ======================================== */
+
+.game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 20px 28px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    margin: 0;
+
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 4px;
+
+    color: var(--accent-hover);
+}
+
+.header-buttons {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Кнопка управления звуком */
+
+.sound-btn {
+    width: 44px;
+    height: 44px;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    background: #1e293b;
+    color: white;
+
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sound-btn:hover {
+    background: #334155;
+}
+
+/* Кнопка администратора */
+
+#admin-btn {
+    color: var(--gold);
+    border-color: #a16207;
+}
+
+#admin-btn:hover {
+    background: #422006;
+    border-color: var(--gold);
+}
+
+/* ========================================
+   ИГРОВЫЕ ЭКРАНЫ
+   ======================================== */
+
+.screen {
+    padding: 40px;
+    text-align: center;
+
+    animation: fade-in 0.4s ease;
+}
+
+.screen h2 {
+    font-size: 28px;
+    line-height: 1.4;
+    margin: 16px 0;
+}
+
+.screen-icon {
+    font-size: 72px;
+    margin-bottom: 20px;
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hint {
+    font-size: 13px;
+    color: var(--muted);
+    margin-top: 20px;
+}
+
+/* ========================================
+   РЕГИСТРАЦИЯ
+   ======================================== */
+
+#menu-screen {
+    padding: 50px 40px;
+}
+
+label {
+    display: block;
+
+    text-align: left;
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--muted);
+
+    margin-bottom: 8px;
+}
+
+#username {
+    width: 100%;
+    padding: 16px;
+
+    background: #1e293b;
+    color: white;
+
+    border: 2px solid var(--border);
+    border-radius: 12px;
+
+    font-size: 18px;
+
+    outline: none;
+    margin-bottom: 16px;
+
+    transition: border-color 0.2s;
+}
+
+#username:focus {
+    border-color: var(--accent);
+
+    box-shadow:
+        0 0 20px rgba(139, 92, 246, 0.15);
+}
+
+#username::placeholder {
+    color: #64748b;
+}
+
+/* ========================================
+   КНОПКИ
+   ======================================== */
+
+.primary-btn {
+    width: 100%;
+
+    padding: 16px 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+    );
+
+    color: white;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    cursor: pointer;
+}
+
+.primary-btn:hover:not(:disabled) {
+    background: linear-gradient(
+        135deg,
+        #8b5cf6,
+        #6366f1
+    );
+
+    transform: translateY(-2px);
+
+    box-shadow:
+        0 8px 24px rgba(139, 92, 246, 0.3);
+}
+
+.primary-btn:active:not(:disabled) {
+    transform: scale(0.98);
+}
+
+.secondary-btn {
+    padding: 14px 20px;
+
+    background: transparent;
+    color: var(--muted);
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    cursor: pointer;
+}
+
+.secondary-btn:hover:not(:disabled) {
+    background: #1e293b;
+    color: white;
+}
+
+/* ========================================
+   ЭКРАН ОЖИДАНИЯ ВЕДУЩЕГО
+   ======================================== */
+
+#waiting-screen {
+    padding: 60px 40px;
+}
+
+#waiting-message {
+    color: var(--accent-hover);
+
+    overflow-wrap: anywhere;
+}
+
+.waiting-icon {
+    animation:
+        waiting-float 2s ease-in-out infinite;
+}
+
+.waiting-indicator {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+
+    margin: 30px 0;
+}
+
+.waiting-indicator span {
+    width: 14px;
+    height: 14px;
+
+    background: var(--accent-hover);
+
+    border-radius: 50%;
+
+    animation: waiting-pulse 1.4s infinite;
+}
+
+.waiting-indicator span:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.waiting-indicator span:nth-child(3) {
+    animation-delay: 0.4s;
+}
+
+/* ========================================
+   СТАТИСТИКА ИГРЫ
+   ======================================== */
+
+.game-stats {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+
+    font-size: 14px;
+    font-weight: 500;
+
+    color: var(--muted);
+}
+
+#question-counter {
+    color: var(--accent-hover);
+}
+
+#score {
+    color: var(--success);
+}
+
+#mistakes {
+    color: #f87171;
+}
+
+/* ========================================
+   ТАЙМЕР
+   ======================================== */
+
+.timer-container {
+    background: #1e293b;
+
+    border: 1px solid var(--border);
+    border-radius: 16px;
+
+    padding: 20px;
+    margin: 22px 0;
+
+    text-align: center;
+}
+
+.timer-label {
+    font-size: 12px;
+    font-weight: 600;
+
+    letter-spacing: 3px;
+
+    color: var(--muted);
+}
+
+.timer {
+    font-family: Consolas, monospace;
+    font-size: 56px;
+    font-weight: 700;
+
+    font-variant-numeric: tabular-nums;
+
+    color: var(--cyan);
+
+    margin: 12px 0;
+
+    text-shadow:
+        0 0 20px rgba(34, 211, 238, 0.3);
+
+    transition: color 0.3s;
+}
+
+.timer-track {
+    width: 100%;
+    height: 8px;
+
+    background: var(--border);
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+#timer-fill {
+    width: 100%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #0891b2,
+        #22d3ee
+    );
+
+    border-radius: 10px;
+
+    transition: width 0.3s linear;
+}
+
+/* Осталось менее минуты */
+
+.timer.timer-warning {
+    color: var(--gold);
+
+    text-shadow:
+        0 0 20px rgba(251, 191, 36, 0.4);
+}
+
+/* Осталось 15 секунд */
+
+.timer.timer-danger {
+    color: var(--error);
+
+    text-shadow:
+        0 0 25px rgba(239, 68, 68, 0.6);
+
+    animation: timer-pulse 0.7s infinite;
+}
+
+#timer-fill.timer-fill-danger {
+    background: var(--error);
+}
+
+/* ========================================
+   ПОЛОСА ПРОГРЕССА
+   ======================================== */
+
+.progress-bar {
+    width: 100%;
+    height: 9px;
+
+    margin: 20px 0 28px;
+
+    background: #263249;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+#progress-fill {
+    width: 0%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #7c3aed,
+        #22d3ee
+    );
+
+    border-radius: 20px;
+
+    transition: width 0.5s ease;
+}
+
+/* ========================================
+   ВОПРОС
+   ======================================== */
+
+.category {
+    color: var(--accent-hover);
+
+    font-size: 14px;
+    font-weight: 600;
+
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+#question-text {
+    margin-bottom: 28px;
+
+    line-height: 1.5;
+}
+
+/* ========================================
+   ВАРИАНТЫ ОТВЕТОВ
+   ======================================== */
+
+.answers {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 14px;
+}
+
+.answer-btn {
+    min-height: 76px;
+
+    padding: 20px 16px;
+
+    background: #1e293b;
+    color: white;
+
+    border: 2px solid var(--border);
+    border-radius: 14px;
+
+    font-size: 16px;
+
+    cursor: pointer;
+
+    overflow-wrap: anywhere;
+}
+
+.answer-btn:hover:not(:disabled) {
+    background: #2e2950;
+
+    border-color: var(--accent);
+
+    transform: translateY(-2px);
+}
+
+/* Правильный ответ */
+
+.answer-btn.correct {
+    background: #14532d;
+
+    border-color: var(--success);
+
+    color: #bbf7d0;
+
+    opacity: 1;
+}
+
+/* Неправильный ответ */
+
+.answer-btn.wrong {
+    background: #450a0a;
+
+    border-color: var(--error);
+
+    color: #fecaca;
+
+    animation: shake 0.35s ease;
+}
+
+/* ========================================
+   ИНТЕРАКТИВНЫЕ ГОЛОВОЛОМКИ
+   ======================================== */
+
+.order-puzzle {
+    grid-column: 1 / -1;
+
+    display: flex;
+    flex-direction: column;
+
+    gap: 20px;
+
+    width: 100%;
+}
+
+.puzzle-label {
+    margin: 0;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    color: var(--muted);
+
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Ячейки последовательности */
+
+.puzzle-slots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 10px;
+}
+
+.puzzle-slot {
+    flex: 1 1 90px;
+
+    min-width: 0;
+    min-height: 85px;
+
+    padding: 12px;
+
+    border: 2px dashed #475569;
+    border-radius: 14px;
+
+    background: #101827;
+    color: #64748b;
+
+    font-size: 20px;
+
+    cursor: pointer;
+
+    overflow-wrap: anywhere;
+}
+
+.puzzle-slot.filled {
+    border: 2px solid var(--accent);
+
+    background: #31235e;
+    color: white;
+}
+
+.puzzle-slot.filled:hover:not(:disabled) {
+    background: #493683;
+
+    transform: translateY(-3px);
+}
+
+/* Доступные карточки */
+
+.puzzle-cards {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 12px;
+}
+
+.puzzle-card {
+    min-width: 90px;
+    min-height: 65px;
+
+    padding: 16px;
+
+    border: 2px solid #475569;
+    border-radius: 12px;
+
+    background: #1e293b;
+    color: white;
+
+    font-size: 20px;
+
+    cursor: pointer;
+}
+
+.puzzle-card:hover:not(:disabled) {
+    border-color: var(--accent-hover);
+
+    background: #31235e;
+
+    transform: translateY(-3px);
+}
+
+.puzzle-card:disabled {
+    opacity: 0.25;
+    cursor: default;
+}
+
+/* Решённая головоломка */
+
+.puzzle-slots.solved .puzzle-slot {
+    border: 2px solid var(--success);
+
+    background: #14532d;
+    color: #bbf7d0;
+
+    opacity: 1;
+}
+
+/* ========================================
+   СООБЩЕНИЯ ОБ ОТВЕТАХ
+   ======================================== */
+
+#feedback {
+    min-height: 26px;
+
+    margin: 24px 0;
+
+    font-size: 16px;
+    font-weight: 600;
+
+    line-height: 1.5;
+}
+
+#feedback.correct {
+    color: var(--success);
+}
+
+#feedback.wrong {
+    color: var(--error);
+}
+
+.controls {
+    display: flex;
+
+    gap: 12px;
+}
+
+.controls button {
+    flex: 1;
+}
+
+/* ========================================
+   ЭКРАН ПОБЕДЫ
+   ======================================== */
+
+#victory-screen {
+    padding: 50px 40px;
+}
+
+.victory-title {
+    color: var(--gold);
+
+    font-size: 40px !important;
+    letter-spacing: 5px;
+}
+
+#victory-message {
+    font-size: 30px;
+
+    color: #fde68a;
+
+    overflow-wrap: anywhere;
+}
+
+.trophy {
+    font-size: 100px;
+
+    animation:
+        trophy-float 2s ease-in-out infinite;
+}
+
+.final-score {
+    font-size: 20px;
+
+    color: var(--success);
+
+    margin: 25px 0;
+}
+
+/* ========================================
+   ЭКРАН ПОРАЖЕНИЯ
+   ======================================== */
+
+#defeat-screen {
+    padding: 50px 40px;
+}
+
+.defeat-title {
+    color: var(--error);
+
+    font-size: 40px !important;
+    letter-spacing: 4px;
+}
+
+#defeat-message {
+    font-size: 18px;
+
+    color: #fca5a5;
+
+    line-height: 1.6;
+}
+
+/* ========================================
+   ПАНЕЛЬ ВЕДУЩЕГО / АДМИНИСТРАТОРА
+   ======================================== */
+
+.admin-panel {
+    margin: 24px;
+    padding: 24px;
+
+    background: linear-gradient(
+        135deg,
+        #292219,
+        #1e293b
+    );
+
+    border: 1px solid #a16207;
+    border-radius: 18px;
+
+    box-shadow:
+        0 0 25px rgba(251, 191, 36, 0.08);
+}
+
+.admin-panel h2 {
+    margin: 0 0 16px;
+
+    color: var(--gold);
+
+    font-size: 22px;
+    font-weight: 700;
+}
+
+#admin-status {
+    background: #111827;
+
+    border: 1px solid var(--border);
+    border-radius: 12px;
+
+    padding: 16px;
+    margin-bottom: 20px;
+
+    font-size: 15px;
+    line-height: 1.5;
+
+    color: #cbd5e1;
+
+    overflow-wrap: anywhere;
+}
+
+.admin-controls {
+    display: grid;
+    grid-template-columns: 1fr;
+
+    gap: 12px;
+}
+
+/* Запуск задания */
+
+#admin-start-btn {
+    background: linear-gradient(
+        135deg,
+        #15803d,
+        #16a34a
+    );
+}
+
+#admin-start-btn:hover:not(:disabled) {
+    background: #22c55e;
+}
+
+/* Следующий вопрос */
+
+#next-btn {
+    background: linear-gradient(
+        135deg,
+        #7c3aed,
+        #4f46e5
+    );
+}
+
+/* Остановка игры */
+
+#admin-stop-btn {
+    color: #fca5a5;
+
+    border-color: #991b1b;
+}
+
+#admin-stop-btn:hover:not(:disabled) {
+    background: #450a0a;
+    color: white;
+}
+
+.admin-controls button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ========================================
+   ПОДВАЛ
+   ======================================== */
+
+footer {
+    padding: 20px;
+
+    border-top: 1px solid var(--border);
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    text-align: center;
+}
+
+/* ========================================
+   АНИМАЦИИ
+   ======================================== */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% {
+        transform: translateX(0);
+    }
+
+    25%, 75% {
+        transform: translateX(-5px);
+    }
+
+    50% {
+        transform: translateX(5px);
+    }
+}
+
+@keyframes trophy-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+@keyframes waiting-float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes waiting-pulse {
+    0%, 80%, 100% {
+        opacity: 0.3;
+        transform: scale(0.8);
+    }
+
+    40% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes timer-pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.45;
+    }
+}
+
+/* ========================================
+   МОБИЛЬНАЯ ВЕРСИЯ
+   ======================================== */
+
+@media (max-width: 600px) {
+
+    body {
+        padding: 12px;
+    }
+
+    #app {
+        border-radius: 18px;
+    }
+
+    .screen,
+    #menu-screen,
+    #victory-screen,
+    #defeat-screen {
+        padding: 24px;
+    }
+
+    .game-header {
+        padding: 16px 20px;
+    }
+
+    .logo {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .screen h2 {
+        font-size: 22px;
+    }
+
+    .screen-icon {
+        font-size: 56px;
+    }
+
+    .answers {
+        grid-template-columns: 1fr;
+    }
+
+    .controls {
+        flex-direction: column;
+    }
+
+    .timer {
+        font-size: 42px;
+    }
+
+    .timer-container {
+        padding: 16px;
+    }
+
+    .timer-label {
+        font-size: 10px;
+        letter-spacing: 2px;
+    }
+
+    .game-stats {
+        font-size: 12px;
+    }
+
+    .puzzle-slot {
+        flex-basis: 65px;
+
+        min-height: 65px;
+
+        padding: 8px;
+
+        font-size: 16px;
+    }
+
+    .puzzle-card {
+        min-width: 65px;
+
+        padding: 12px;
+
+        font-size: 16px;
+    }
+
+    .admin-panel {
+        margin: 12px;
+        padding: 16px;
+    }
+
+    .admin-panel h2 {
+        font-size: 18px;
+    }
+
+    #waiting-screen {
+        padding: 40px 20px;
+    }
+
+    #admin-btn {
+        font-size: 12px;
+
+        padding: 10px;
+    }
+
+    .header-buttons {
+        gap: 6px;
+    }
+
+    #victory-message {
+        font-size: 24px;
+    }
+
+    .victory-title,
+    .defeat-title {
+        font-size: 30px !important;
+    }
+
+    .trophy {
+        font-size: 80px;
+    }
+
+    .primary-btn {
+        font-size: 15px;
+    }
+
+}
+
+/* ОТКЛЮЧЕНИЕ АНИМАЦИЙ ПО НАСТРОЙКАМ ОС */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+}
